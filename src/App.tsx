@@ -291,7 +291,7 @@ export default function App() {
                            <img src={user.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}`} className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl border border-white/5" alt="Avatar" />
                            <div className="overflow-hidden">
                              <p className="text-white sm:text-lg font-black tracking-tight truncate">{user.displayName || 'User'}</p>
-                             <p className="text-[10px] sm:text-xs text-white/30 truncate uppercase font-black">{user.email}</p>
+                             <p className="text-[10px] sm:text-xs text-white/60 truncate uppercase font-black">{user.email}</p>
                            </div>
                         </div>
                         <div className="space-y-1.5">
@@ -299,13 +299,13 @@ export default function App() {
                             onClick={() => { setActiveTab('scanner'); setShowProfileDropdown(false); setViewingScan(null); }}
                             className="w-full flex items-center justify-between p-4 sm:p-5 rounded-2xl hover:bg-white/5 text-left transition-all text-sm sm:text-base font-bold text-white/60 hover:text-white group"
                           >
-                            New System Scan <Search className="w-4 h-4 sm:w-5 sm:h-5 text-white/40 group-hover:text-cyan-400 transition-colors" />
+                            New System Scan <Search className="w-4 h-4 sm:w-5 sm:h-5 text-white/65 group-hover:text-cyan-400 transition-colors" />
                           </button>
                           <button 
                             onClick={() => { setActiveTab('history'); setShowProfileDropdown(false); setViewingScan(null); }}
                             className="w-full flex items-center justify-between p-4 sm:p-5 rounded-2xl hover:bg-white/5 text-left transition-all text-sm sm:text-base font-bold text-white/60 hover:text-white group"
                           >
-                            Scan History <HistoryIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/40 group-hover:text-[#6366f1] transition-colors" />
+                            Scan History <HistoryIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/65 group-hover:text-[#6366f1] transition-colors" />
                           </button>
                           <button 
                             onClick={() => { auth.signOut(); setShowProfileDropdown(false); }}
@@ -315,7 +315,7 @@ export default function App() {
                           </button>
                         </div>
                         <div className="mt-4 pt-4 border-t border-white/5 text-center px-4">
-                           <p className="text-[9px] sm:text-[10px] font-black text-white/40 uppercase tracking-[0.3em]">ATSify Secure Auth Module</p>
+                           <p className="text-[9px] sm:text-[10px] font-black text-white/65 uppercase tracking-[0.3em]">ATSify Secure Auth Module</p>
                         </div>
                       </motion.div>
                     )}
@@ -367,10 +367,10 @@ export default function App() {
                   <div className="grid md:grid-cols-2 gap-12 items-center">
                     <div className="space-y-6">
                       <h3 className="text-3xl font-black text-white italic tracking-tighter">The Problem</h3>
-                      <p className="text-white/40 leading-relaxed">
+                      <p className="text-white/65 leading-relaxed">
                         Job seekers are often told to “tailor your resume,” but they are rarely shown what that actually means. Applicant Tracking Systems can parse formatting differently, prioritize exact keywords, miss important sections, or rank candidates based on signals that are hard to see from the outside.
                       </p>
-                      <p className="text-white/40 leading-relaxed">
+                      <p className="text-white/65 leading-relaxed">
                         ATSify focuses on exposing those hidden signals: formatting, keywords, sections, experience quality, education clarity, and ATS-specific behavior.
                       </p>
                     </div>
@@ -379,7 +379,7 @@ export default function App() {
                         <AlertCircle className="w-6 h-6" />
                       </div>
                       <h4 className="text-xl font-black text-white tracking-tight">The Turning Point</h4>
-                      <p className="text-sm text-white/30 leading-relaxed italic">
+                      <p className="text-sm text-white/60 leading-relaxed italic">
                         "We realized the issue was not that candidates lacked skill. The issue was that resumes were being judged by systems with rules candidates could not see. ATSify was created to turn that black box into a clear, actionable report."
                       </p>
                     </div>
@@ -387,13 +387,13 @@ export default function App() {
 
                   <div className="space-y-8">
                     <h3 className="text-2xl font-black text-white italic tracking-tight">What ATSify Does Differently</h3>
-                    <p className="text-white/40 leading-relaxed">
+                    <p className="text-white/65 leading-relaxed">
                       ATSify does not just give one generic resume score. It simulates how different ATS platforms may evaluate the same resume, then breaks the result down into clear categories: formatting, keyword match, section completeness, experience strength, education clarity, and measurable impact.
                     </p>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                        {['Workday', 'Taleo', 'Greenhouse', 'Lever'].map(p => (
                          <div key={p} className="p-4 bg-white/5 border border-white/10 rounded-2xl text-center">
-                            <span className="text-[10px] font-black uppercase tracking-widest text-white/20">{p} Simulation</span>
+                            <span className="text-[10px] font-black uppercase tracking-widest text-white/55">{p} Simulation</span>
                          </div>
                        ))}
                     </div>
@@ -402,7 +402,7 @@ export default function App() {
                   <div className="p-12 bg-white/[0.01] rounded-[4rem] border border-white/5 text-center space-y-8">
                     <div className="max-w-2xl mx-auto space-y-6">
                       <h3 className="text-3xl font-black text-white tracking-tighter italic">Our Philosophy</h3>
-                      <p className="text-white/40 leading-relaxed">
+                      <p className="text-white/65 leading-relaxed">
                         We believe resume tools should be honest, practical, and transparent. ATSify does not promise guaranteed interviews. Instead, it helps users understand where their resume may fail, where it is already strong, and what changes are most likely to improve ATS compatibility.
                       </p>
                     </div>
@@ -411,7 +411,7 @@ export default function App() {
                   <div className="grid md:grid-cols-2 gap-12">
                     <div className="space-y-6">
                       <h3 className="text-2xl font-black text-white italic tracking-tight">Built for Job Seekers</h3>
-                      <p className="text-white/40 text-sm leading-relaxed">
+                      <p className="text-white/65 text-sm leading-relaxed">
                         ATSify is built for students, new grads, career switchers, and professionals who want a clearer path through the modern hiring process. Whether someone is applying for their first internship or their next full-time role, the goal is the same: make the resume easier for both machines and humans to understand.
                       </p>
                     </div>
@@ -425,7 +425,7 @@ export default function App() {
                   </div>
 
                   <div className="text-center pt-8">
-                    <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.5em]">ATSify exists to make resume screening less mysterious — one resume at a time.</p>
+                    <p className="text-white/55 text-[10px] font-black uppercase tracking-[0.5em]">ATSify exists to make resume screening less mysterious — one resume at a time.</p>
                   </div>
                 </div>
               }
@@ -463,7 +463,7 @@ export default function App() {
                             </div>
                             <div className="space-y-1.5">
                               <p className="text-white font-bold text-sm tracking-tight leading-tight">{item.label}</p>
-                              <p className="text-[9px] text-white/30 font-black uppercase tracking-widest leading-none">{item.sub}</p>
+                              <p className="text-[9px] text-white/60 font-black uppercase tracking-widest leading-none">{item.sub}</p>
                             </div>
                           </div>
                           {idx < arr.length - 1 && (
@@ -472,7 +472,7 @@ export default function App() {
                         </React.Fragment>
                       ))}
                     </div>
-                    <p className="text-sm text-white/40 italic">Note: File uploads (PDF/DOCX) allow for layout-based parseability checks, while text input focuses strictly on content and keyword alignment.</p>
+                    <p className="text-sm text-white/65 italic">Note: File uploads (PDF/DOCX) allow for layout-based parseability checks, while text input focuses strictly on content and keyword alignment.</p>
                   </div>
 
                   {/* Extracted Signals */}
@@ -483,8 +483,8 @@ export default function App() {
                         <table className="w-full text-left border-collapse">
                           <thead>
                             <tr className="bg-white/5 border-b border-white/10">
-                              <th className="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-white/40">Category</th>
-                              <th className="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-white/40">What ATSify Checks</th>
+                              <th className="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-white/65">Category</th>
+                              <th className="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-white/65">What ATSify Checks</th>
                             </tr>
                           </thead>
                           <tbody className="text-sm text-white/60">
@@ -549,7 +549,7 @@ export default function App() {
                             <div className="p-2 bg-white/5 rounded-lg border border-white/10">{signal.icon}</div>
                             <h4 className="text-lg font-black text-white tracking-tight">{signal.title}</h4>
                           </div>
-                          <p className="text-white/40 text-sm leading-relaxed">{signal.text}</p>
+                          <p className="text-white/65 text-sm leading-relaxed">{signal.text}</p>
                         </div>
                       ))}
                     </div>
@@ -580,10 +580,10 @@ export default function App() {
                           <div className="text-white font-black text-2xl tracking-tighter italic">{platform.name}</div>
                           <div className="flex flex-wrap gap-2">
                              {platform.features.map(f => (
-                               <span key={f} className="px-2 py-1 bg-white/5 border border-white/10 rounded-md text-[8px] font-black uppercase tracking-widest text-white/30">{f}</span>
+                               <span key={f} className="px-2 py-1 bg-white/5 border border-white/10 rounded-md text-[8px] font-black uppercase tracking-widest text-white/60">{f}</span>
                              ))}
                           </div>
-                          <p className="text-white/40 text-xs leading-relaxed">{platform.desc}</p>
+                          <p className="text-white/65 text-xs leading-relaxed">{platform.desc}</p>
                         </div>
                       ))}
                     </div>
@@ -593,14 +593,14 @@ export default function App() {
                   <div className="p-12 bg-gradient-to-br from-[#6366f1]/10 via-transparent to-cyan-400/5 rounded-[3rem] border border-white/10 space-y-8 text-center">
                     <div className="space-y-4">
                       <h3 className="text-2xl font-black text-white tracking-tight italic">Weighted Scoring Formula</h3>
-                      <p className="text-white/40 max-w-xl mx-auto text-sm">
+                      <p className="text-white/65 max-w-xl mx-auto text-sm">
                         Each platform score is calculated by applying custom weights to the parsed resume signals. Our global baseline ensures a rounded evaluation.
                       </p>
                     </div>
                     
                     <div className="py-6 px-6 md:px-10 bg-black/40 backdrop-blur-xl rounded-[2rem] border border-white/5 inline-flex flex-col md:flex-row items-center gap-2 md:gap-4 text-xs md:text-sm font-mono text-[#6366f1]">
                        <span className="text-white">Overall Score =</span>
-                       <span className="text-white/40">Σ(Signal <span className="text-white/20">×</span> Weight)</span>
+                       <span className="text-white/65">Σ(Signal <span className="text-white/55">×</span> Weight)</span>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
@@ -613,7 +613,7 @@ export default function App() {
                         { label: "Quantification", weight: "15%" }
                       ].map(w => (
                         <div key={w.label} className="p-4 bg-white/5 rounded-2xl border border-white/5">
-                           <p className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-white/30 mb-1 leading-none">{w.label}</p>
+                           <p className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-white/60 mb-1 leading-none">{w.label}</p>
                            <p className="text-base md:text-lg font-black text-white">{w.weight}</p>
                         </div>
                       ))}
@@ -623,7 +623,7 @@ export default function App() {
                   {/* AI + Deterministic */}
                   <div className="p-10 bg-white/[0.02] rounded-[3rem] border border-white/5 space-y-6">
                     <h4 className="text-xl font-bold text-white">AI + Deterministic Hybrid Engine</h4>
-                    <p className="text-white/40 text-sm leading-relaxed">
+                    <p className="text-white/65 text-sm leading-relaxed">
                       ATSify combines <strong>deterministic scoring rules</strong> (for consistent baseline accuracy) with <strong>AI-assisted analysis</strong> powered by Gemini. The AI layer handles semantic pattern matching and generates platform-specific optimization tips. If the AI service is offline, our deterministic engine ensures results remain high-fidelity and immediate.
                     </p>
                   </div>
@@ -651,13 +651,13 @@ export default function App() {
                   <div className="grid md:grid-cols-2 gap-8 pt-8 border-t border-white/5">
                     <div className="space-y-4">
                       <h4 className="text-sm font-black text-white uppercase tracking-widest">Limitations</h4>
-                      <p className="text-xs text-white/40 leading-relaxed italic">
+                      <p className="text-xs text-white/65 leading-relaxed italic">
                         ATSify does not guarantee interview selection or exact replication of proprietary ATS algorithms. Real ATS behavior varies by employer configuration, recruiter settings, and custom knockout questions.
                       </p>
                     </div>
                     <div className="space-y-4">
                       <h4 className="text-sm font-black text-white uppercase tracking-widest">Privacy Note</h4>
-                      <p className="text-xs text-white/40 leading-relaxed italic">
+                      <p className="text-xs text-white/65 leading-relaxed italic">
                         Your privacy is built-in. Resume parsing is designed with high data integrity. Text extraction and scoring are handled securely; you can also paste plain text to bypass file-based analysis.
                       </p>
                     </div>
@@ -684,7 +684,7 @@ export default function App() {
                       <div className="space-y-6">
                         <div>
                           <h4 className="text-white font-bold mb-2">Resume and Career Information</h4>
-                          <ul className="list-disc list-inside space-y-1 text-sm text-white/40 ml-4">
+                          <ul className="list-disc list-inside space-y-1 text-sm text-white/65 ml-4">
                             <li>Resume text, Work experience, and Education history</li>
                             <li>Skills, Projects, and Certifications</li>
                             <li>Contact information included in the document</li>
@@ -693,7 +693,7 @@ export default function App() {
                         </div>
                         <div>
                           <h4 className="text-white font-bold mb-2">Account Information</h4>
-                          <ul className="list-disc list-inside space-y-1 text-sm text-white/40 ml-4">
+                          <ul className="list-disc list-inside space-y-1 text-sm text-white/65 ml-4">
                             <li>Name and Email address</li>
                             <li>Profile image from your sign-in provider</li>
                             <li>Unique authentication identifier</li>
@@ -704,7 +704,7 @@ export default function App() {
 
                     <section className="space-y-4">
                       <h3 className="text-xl font-black text-white uppercase tracking-widest">2. How We Use Your Information</h3>
-                      <p className="text-sm text-white/40 leading-relaxed">
+                      <p className="text-sm text-white/65 leading-relaxed">
                         We use your data to analyze formatting, extract sections, generate scores, and provide optimization tips. We do not use your resume data to sell advertising or provide personal information to recruiters without your consent.
                       </p>
                     </section>
@@ -718,21 +718,21 @@ export default function App() {
 
                     <section className="space-y-4">
                       <h3 className="text-xl font-black text-white uppercase tracking-widest">4. Processing & AI</h3>
-                      <p className="text-sm text-white/40 leading-relaxed">
+                      <p className="text-sm text-white/65 leading-relaxed">
                         Whenever possible, ATSify processes resumes directly in your browser. Some features require server-side processing and AI-assisted analysis via Gemini. When this happens, we only send the information strictly necessary for the task.
                       </p>
                     </section>
 
                     <section className="space-y-4">
                       <h3 className="text-xl font-black text-white uppercase tracking-widest">5. Data Retention & Deletion</h3>
-                      <p className="text-sm text-white/40 leading-relaxed">
+                      <p className="text-sm text-white/65 leading-relaxed">
                         You stay in control. You can delete your analysis history or remove your account whenever you choose. We only keep data for as long as needed to provide the service and maintain security.
                       </p>
                     </section>
                   </div>
 
                   <div className="pt-8 border-t border-white/5">
-                    <p className="text-[10px] text-white/20 italic">For privacy questions or data deletion requests, contact: rudra.patel70@yahoo.com</p>
+                    <p className="text-[10px] text-white/55 italic">For privacy questions or data deletion requests, contact: rudra.patel70@yahoo.com</p>
                   </div>
                 </div>
               }
@@ -747,7 +747,7 @@ export default function App() {
                   <div className="space-y-8">
                     <section className="space-y-4">
                       <h3 className="text-xl font-black text-white uppercase tracking-widest text-glow-sm">1. Service Overview</h3>
-                      <p className="text-sm text-white/40 leading-relaxed">
+                      <p className="text-sm text-white/65 leading-relaxed">
                         ATSify is a resume analysis and career optimization tool. We provide automated insights to help you understand how your resume may perform against Applicant Tracking Systems. ATSify is for informational guidance and is not a hiring agency or job placement platform.
                       </p>
                     </section>
@@ -761,28 +761,28 @@ export default function App() {
 
                     <section className="space-y-4">
                       <h3 className="text-xl font-black text-white uppercase tracking-widest">3. Your Responsibility</h3>
-                      <p className="text-sm text-white/40 leading-relaxed">
+                      <p className="text-sm text-white/65 leading-relaxed">
                         You are responsible for the content you upload. You must have the right to use it, and it must not be illegal or harmful. Resume suggestions are guidance—use your own professional judgment before applying them.
                       </p>
                     </section>
 
                     <section className="space-y-4">
                       <h3 className="text-xl font-black text-white uppercase tracking-widest">4. Acceptable Use</h3>
-                      <p className="text-sm text-white/40 leading-relaxed">
+                      <p className="text-sm text-white/65 leading-relaxed">
                         You agree not to misuse ATSify, attempt to hack the system, scrape data, or use bots to disrupt the service. We reserve the right to restrict access for users who violate these terms.
                       </p>
                     </section>
 
                     <section className="space-y-4">
                       <h3 className="text-xl font-black text-white uppercase tracking-widest">5. Disclaimer & Liability</h3>
-                      <p className="text-sm text-white/40 leading-relaxed italic">
+                      <p className="text-sm text-white/65 leading-relaxed italic">
                         ATSify is provided "as is" without warranties of any kind. We are not liable for lost job opportunities or rejected applications resulting from your use of the service.
                       </p>
                     </section>
                   </div>
 
                   <div className="pt-8 border-t border-white/5">
-                    <p className="text-[10px] text-white/20">Last updated: May 3rd, 2026. Contact: rudra.patel70@yahoo.com</p>
+                    <p className="text-[10px] text-white/55">Last updated: May 3rd, 2026. Contact: rudra.patel70@yahoo.com</p>
                   </div>
                 </div>
               }
@@ -964,7 +964,7 @@ function LandingSection({ onGetStarted, onExploreMethodology }: { onGetStarted: 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
-              className="text-xl md:text-2xl text-white/40 max-w-3xl mx-auto font-medium leading-relaxed"
+              className="text-xl md:text-2xl text-white/65 max-w-3xl mx-auto font-medium leading-relaxed"
             >
               The industry's first enterprise-grade simulation environment. 
               Get high-fidelity feedback calibrated against the world's most aggressive filtering algorithms.
@@ -1008,10 +1008,10 @@ function LandingSection({ onGetStarted, onExploreMethodology }: { onGetStarted: 
             >
               {[...companies, ...companies, ...companies].map((name, idx) => (
                 <div key={idx} className="flex items-center gap-4 group cursor-default">
-                  <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center font-black text-sm text-white/40 group-hover:text-white group-hover:bg-[#6366f1]/20 transition-all duration-500 border border-white/5 group-hover:border-[#6366f1]/30">
+                  <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center font-black text-sm text-white/65 group-hover:text-white group-hover:bg-[#6366f1]/20 transition-all duration-500 border border-white/5 group-hover:border-[#6366f1]/30">
                     {name[0]}
                   </div>
-                  <span className="text-2xl font-black tracking-tighter text-white/20 group-hover:text-white transition-all duration-500 uppercase italic">
+                  <span className="text-2xl font-black tracking-tighter text-white/55 group-hover:text-white transition-all duration-500 uppercase italic">
                     {name}
                   </span>
                 </div>
@@ -1031,7 +1031,7 @@ function LandingSection({ onGetStarted, onExploreMethodology }: { onGetStarted: 
       >
         <div className="text-center space-y-8 px-4">
           <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter italic leading-tight">Strategic Analysis <span className="text-white/50">in 3 Steps</span></h2>
-          <p className="text-white/40 font-medium text-base sm:text-lg md:text-2xl max-w-3xl mx-auto">Sophisticated AI intelligence. Simplified execution for the next-generation candidate.</p>
+          <p className="text-white/65 font-medium text-base sm:text-lg md:text-2xl max-w-3xl mx-auto">Sophisticated AI intelligence. Simplified execution for the next-generation candidate.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 md:gap-12 px-4 sm:px-0">
           {[
@@ -1047,7 +1047,7 @@ function LandingSection({ onGetStarted, onExploreMethodology }: { onGetStarted: 
               transition={{ delay: idx * 0.2 }}
               className="glass p-8 sm:p-10 lg:p-14 rounded-[2.5rem] sm:rounded-[3.5rem] space-y-6 sm:space-y-8 relative group border border-white/5 hover:border-[#6366f1]/20 transition-all bg-white/[0.01]"
             >
-              <div className="absolute top-6 right-6 sm:top-10 sm:right-10 text-4xl sm:text-6xl md:text-8xl font-black text-white/30 group-hover:text-white/60 transition-colors italic">{item.step}</div>
+              <div className="absolute top-6 right-6 sm:top-10 sm:right-10 text-4xl sm:text-6xl md:text-8xl font-black text-white/60 group-hover:text-white/60 transition-colors italic">{item.step}</div>
               <div className={cn("w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 bg-white/5 rounded-2xl sm:rounded-3xl flex items-center justify-center shadow-inner group-hover:scale-110 duration-700 transition-transform", item.color)}>
                 <item.icon className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12" />
               </div>
@@ -1069,7 +1069,7 @@ function LandingSection({ onGetStarted, onExploreMethodology }: { onGetStarted: 
         >
           <div className="space-y-6">
             <h2 className="text-6xl md:text-7xl font-black text-white tracking-tighter leading-tight">Optimization <span className="text-[#6366f1]">Reimagined.</span></h2>
-            <p className="text-xl text-white/40 font-medium leading-relaxed">
+            <p className="text-xl text-white/65 font-medium leading-relaxed">
               ATSify handles the technical parsing so you can focus on your career. We provide a transparent view into the silent gatekeepers of the hiring world.
             </p>
           </div>
@@ -1113,7 +1113,7 @@ function LandingSection({ onGetStarted, onExploreMethodology }: { onGetStarted: 
                 <div className="w-4 h-4 rounded-full bg-yellow-500/50" />
                 <div className="w-4 h-4 rounded-full bg-green-500/50" />
               </div>
-              <div className="px-4 py-1.5 bg-white/5 rounded-full text-[10px] font-black text-white/30 uppercase tracking-[0.3em]">INTELLIGENCE_METRICS</div>
+              <div className="px-4 py-1.5 bg-white/5 rounded-full text-[10px] font-black text-white/60 uppercase tracking-[0.3em]">INTELLIGENCE_METRICS</div>
             </div>
             
             <div className="space-y-10">
@@ -1132,7 +1132,7 @@ function LandingSection({ onGetStarted, onExploreMethodology }: { onGetStarted: 
                   >
                     92<span className="text-3xl text-cyan-400">%</span>
                   </motion.div>
-                  <div className="text-[10px] font-black text-white/20 uppercase tracking-[0.2em] mt-2">PLATFORM_RELEVANCE</div>
+                  <div className="text-[10px] font-black text-white/55 uppercase tracking-[0.2em] mt-2">PLATFORM_RELEVANCE</div>
                 </div>
               </div>
               
@@ -1261,7 +1261,7 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                <div className="w-48 h-48 md:w-56 md:h-56 rounded-full border-[12px] border-white/5 flex flex-col items-center justify-center p-8 relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent" />
                   <span className="text-7xl md:text-8xl font-black tracking-tighter" style={{ color: getScoreColor(avgScore) }}>{avgScore}</span>
-                  <span className="text-[10px] font-black tracking-[0.2em] text-white/30 uppercase mt-2">Overall Score</span>
+                  <span className="text-[10px] font-black tracking-[0.2em] text-white/60 uppercase mt-2">Overall Score</span>
                   
                   {/* Gauge Progress */}
                   <svg className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none">
@@ -1319,12 +1319,12 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                   { label: "Systems Passed", value: `${systemsPassed}/${scan.results.length}`, icon: ShieldCheck, color: "text-[#6366f1]" },
                   { label: "Keywords Found", value: scan.results[0].breakdown.keywordMatch.matched.length, icon: Search, color: "text-cyan-400" },
                   { label: "Detected Skills", value: scan.metadata.skills.length, icon: Zap, color: "text-amber-400" },
-                  { label: "Word Count", value: scan.metadata.wordCount, icon: FileText, color: "text-white/40" },
+                  { label: "Word Count", value: scan.metadata.wordCount, icon: FileText, color: "text-white/65" },
                 ].map(stat => (
                   <div key={stat.label} className="p-4 bg-white/[0.03] border border-white/[0.08] rounded-[1.5rem] flex flex-col gap-1 items-center lg:items-start group/stat hover:bg-white/[0.06] transition-all">
                     <stat.icon className={cn("w-5 h-5 mb-1", stat.color)} />
                     <span className="text-lg font-black text-white">{stat.value}</span>
-                    <span className="text-[9px] font-bold text-white/30 uppercase tracking-widest">{stat.label}</span>
+                    <span className="text-[9px] font-bold text-white/60 uppercase tracking-widest">{stat.label}</span>
                   </div>
                 ))}
               </div>
@@ -1335,7 +1335,7 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
         {/* 2. PLATFORM GRIDS */}
         <div className="space-y-6">
           <div className="flex items-center justify-between px-4">
-            <h3 className="text-xs font-black text-white/40 uppercase tracking-[0.3em] flex items-center gap-4">
+            <h3 className="text-xs font-black text-white/65 uppercase tracking-[0.3em] flex items-center gap-4">
               <span className="h-px w-8 bg-white/10" /> Simulated ATS Performance <span className="h-px w-8 bg-white/10" />
             </h3>
           </div>
@@ -1358,11 +1358,11 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                         <h4 className="text-2xl font-black text-white tracking-tight">{r.system}</h4>
                         {r.passesFilter && <CheckCircle2 className="w-5 h-5 text-[#10b981]" />}
                       </div>
-                      <p className="text-[10px] text-white/20 font-black uppercase tracking-[0.2em]">{r.vendor} SYSTEMS</p>
+                      <p className="text-[10px] text-white/55 font-black uppercase tracking-[0.2em]">{r.vendor} SYSTEMS</p>
                     </div>
                     <div className="flex flex-col items-center">
                       <span className="text-3xl font-black tracking-tight" style={{ color: getScoreColor(r.overallScore) }}>{r.overallScore}</span>
-                      <span className="text-[8px] font-black text-white/20 uppercase">RANK</span>
+                      <span className="text-[8px] font-black text-white/55 uppercase">RANK</span>
                     </div>
                   </div>
 
@@ -1387,7 +1387,7 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                     ].map(bar => (
                       <div key={bar.l} className="space-y-1.5 focus-within:ring-0">
                         <div className="flex justify-between items-center text-[9px] font-black uppercase tracking-widest">
-                          <span className="text-white/30">{bar.l}</span>
+                          <span className="text-white/60">{bar.l}</span>
                           <span style={{ color: getScoreColor(bar.s) }}>{bar.s}%</span>
                         </div>
                         <div className="w-full h-1 bg-white/[0.03] rounded-full overflow-hidden relative">
@@ -1413,7 +1413,7 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                       >
                         <div className="space-y-4">
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-black text-white/30 uppercase tracking-widest">Keyword Depth</span>
+                            <span className="text-[10px] font-black text-white/60 uppercase tracking-widest">Keyword Depth</span>
                             <div className="flex gap-1">
                               <span className="text-[10px] font-black text-[#10b981]">{r.breakdown.keywordMatch.matched.length} Matched</span>
                               <span className="text-[10px] font-black text-red-500">{r.breakdown.keywordMatch.missing.length} Missing</span>
@@ -1441,7 +1441,7 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                         </div>
 
                         <div className="space-y-3">
-                          <span className="text-[10px] font-black text-white/30 uppercase tracking-widest">Optimization Strategy</span>
+                          <span className="text-[10px] font-black text-white/60 uppercase tracking-widest">Optimization Strategy</span>
                           <div className="space-y-2">
                              {r.suggestions.slice(0, 2).map((s, i) => (
                                <div key={i} className="p-3 bg-white/[0.03] rounded-xl border border-white/[0.05]">
@@ -1452,7 +1452,7 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                         </div>
                         
                         <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl">
-                          <p className="text-[9px] text-white/40 italic leading-relaxed">
+                          <p className="text-[9px] text-white/65 italic leading-relaxed">
                             {r.breakdown.formatting.issues[0] || "Parsing architecture confirmed safe for this vendor's engine."}
                           </p>
                         </div>
@@ -1461,10 +1461,10 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                   </AnimatePresence>
 
                   <div className="mt-auto flex items-center justify-between pt-4 border-t border-white/[0.05]">
-                    <span className="text-[9px] font-black text-white/20 uppercase tracking-widest">
+                    <span className="text-[9px] font-black text-white/55 uppercase tracking-widest">
                        {expandedSystem === r.system ? 'Collapse Analysis' : 'Expand Details'}
                     </span>
-                    <ChevronDown className={cn("w-4 h-4 text-white/20 transition-transform", expandedSystem === r.system && "rotate-180 text-[#6366f1]")} />
+                    <ChevronDown className={cn("w-4 h-4 text-white/55 transition-transform", expandedSystem === r.system && "rotate-180 text-[#6366f1]")} />
                   </div>
                 </div>
               </div>
@@ -1496,14 +1496,14 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                 >
                   <div className="flex items-center gap-5">
                     <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <item.icon className="w-6 h-6 text-white/20 group-hover:text-white transition-colors" />
+                      <item.icon className="w-6 h-6 text-white/55 group-hover:text-white transition-colors" />
                     </div>
                     <div className="flex-1 space-y-1">
                       <div className="flex justify-between items-center">
                         <h4 className="text-lg font-black text-white tracking-tight">{item.t}</h4>
                         <span className="text-sm font-black italic" style={{ color: getScoreColor(item.s) }}>{item.s}%</span>
                       </div>
-                      <p className="text-[10px] text-white/30 font-black uppercase tracking-widest">{item.d}</p>
+                      <p className="text-[10px] text-white/60 font-black uppercase tracking-widest">{item.d}</p>
                     </div>
                   </div>
                   <p className="text-xs text-white/50 leading-relaxed pl-[4.25rem]">
@@ -1524,8 +1524,8 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
             <div className="bg-[#0c0c11]/40 border border-white/[0.05] rounded-[2.5rem] p-8 space-y-10">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Contextual Keywords</span>
-                  <span className="text-[10px] font-black text-white/40">{scan.results[0].breakdown.keywordMatch.matched.length + scan.results[0].breakdown.keywordMatch.missing.length} Total</span>
+                  <span className="text-[10px] font-black text-white/60 uppercase tracking-[0.2em]">Contextual Keywords</span>
+                  <span className="text-[10px] font-black text-white/65">{scan.results[0].breakdown.keywordMatch.matched.length + scan.results[0].breakdown.keywordMatch.missing.length} Total</span>
                 </div>
                 
                 <div className="flex flex-wrap gap-2.5">
@@ -1550,7 +1550,7 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-white/[0.05]">
                  <div className="space-y-4">
-                   <h5 className="text-[10px] font-black text-white/30 uppercase tracking-widest flex items-center gap-2">
+                   <h5 className="text-[10px] font-black text-white/60 uppercase tracking-widest flex items-center gap-2">
                      <Clock className="w-3.5 h-3.5" /> Temporal Consistency
                    </h5>
                    <div className="p-5 bg-white/[0.03] border border-white/5 rounded-[1.5rem] flex items-center justify-between">
@@ -1559,7 +1559,7 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                    </div>
                  </div>
                  <div className="space-y-4">
-                   <h5 className="text-[10px] font-black text-white/30 uppercase tracking-widest flex items-center gap-2">
+                   <h5 className="text-[10px] font-black text-white/60 uppercase tracking-widest flex items-center gap-2">
                      <Building2 className="w-3.5 h-3.5" /> Industry Relevance
                    </h5>
                    <div className="p-5 bg-white/[0.03] border border-white/5 rounded-[1.5rem] flex items-center justify-between">
@@ -1606,7 +1606,7 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                         <h4 className="text-lg font-black text-white leading-tight italic">{s.summary}</h4>
                         <ul className="space-y-2">
                           {s.details.slice(0, 2).map((detail, dIdx) => (
-                            <li key={dIdx} className="text-xs text-white/40 leading-relaxed flex gap-2">
+                            <li key={dIdx} className="text-xs text-white/65 leading-relaxed flex gap-2">
                               <span className="text-[#6366f1]">•</span> {detail}
                             </li>
                           ))}
@@ -1616,12 +1616,12 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
                       <div className="pt-4 flex items-center gap-2">
                         <div className="flex -space-x-2">
                            {s.platforms.map(p => (
-                             <div key={p} className="w-5 h-5 rounded-full bg-white/10 border border-black flex items-center justify-center text-[6px] font-black text-white/40 uppercase" title={p}>
+                             <div key={p} className="w-5 h-5 rounded-full bg-white/10 border border-black flex items-center justify-center text-[6px] font-black text-white/65 uppercase" title={p}>
                                {p[0]}
                              </div>
                            ))}
                         </div>
-                        <span className="text-[9px] font-black text-white/20 uppercase tracking-widest">Platform Specific</span>
+                        <span className="text-[9px] font-black text-white/55 uppercase tracking-widest">Platform Specific</span>
                       </div>
                    </div>
                 </div>
@@ -1643,15 +1643,15 @@ function HistorySection({ items, onView, onDelete }: {
       <div className="text-center py-40 space-y-8 animate-fade-in">
         <div className="inline-flex p-10 bg-white/[0.02] rounded-[3rem] border border-white/[0.05] shadow-2xl relative overflow-hidden group">
           <div className="absolute inset-0 bg-gradient-to-br from-[#6366f1]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-          <HistoryIcon className="w-16 h-16 text-white/10 group-hover:text-white/20 transition-all" />
+          <HistoryIcon className="w-16 h-16 text-white/50 group-hover:text-white/55 transition-all" />
         </div>
         <div className="space-y-3">
           <p className="text-2xl font-black text-white italic tracking-tight">Archives Offline</p>
-          <p className="text-[10px] text-white/20 font-black uppercase tracking-[0.4em]">No previous analysis encrypted in database</p>
+          <p className="text-[10px] text-white/55 font-black uppercase tracking-[0.4em]">No previous analysis encrypted in database</p>
         </div>
         <button 
            onClick={() => window.location.reload()}
-           className="px-8 py-3 bg-white/5 border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-white/40 hover:text-white hover:bg-white/10 transition-all"
+           className="px-8 py-3 bg-white/5 border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-white/65 hover:text-white hover:bg-white/10 transition-all"
         >
           Refresh Feed
         </button>
@@ -1664,9 +1664,9 @@ function HistorySection({ items, onView, onDelete }: {
       <div className="flex flex-col md:flex-row items-center justify-between gap-6 px-4">
         <div className="text-center md:text-left">
           <h2 className="text-4xl font-black text-white italic tracking-tighter">Analysis Logs</h2>
-          <p className="text-[10px] text-white/30 font-black uppercase tracking-[0.4em] mt-2">Historical performance benchmarks</p>
+          <p className="text-[10px] text-white/60 font-black uppercase tracking-[0.4em] mt-2">Historical performance benchmarks</p>
         </div>
-        <div className="px-6 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] font-black text-white/40 uppercase tracking-[0.2em] backdrop-blur-md">
+        <div className="px-6 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] font-black text-white/65 uppercase tracking-[0.2em] backdrop-blur-md">
            {items.length} Intelligence Reports
         </div>
       </div>
@@ -1697,7 +1697,7 @@ function HistorySection({ items, onView, onDelete }: {
                   )}>
                     <div className="absolute inset-0 bg-gradient-to-b from-white/[0.05] to-transparent" />
                     {avgScore}
-                    <span className="text-[8px] font-black text-white/20 uppercase tracking-widest mt-1">RANK</span>
+                    <span className="text-[8px] font-black text-white/55 uppercase tracking-widest mt-1">RANK</span>
                   </div>
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-3">
@@ -1710,7 +1710,7 @@ function HistorySection({ items, onView, onDelete }: {
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-4 text-white/30 text-[10px] font-black uppercase tracking-widest">
+                    <div className="flex items-center gap-4 text-white/60 text-[10px] font-black uppercase tracking-widest">
                        <span className="flex items-center gap-1.5"><Clock className="w-3 h-3" /> {formatDate(item.createdAt)}</span>
                        <span className="flex items-center gap-1.5"><FileText className="w-3 h-3" /> {item.metadata.wordCount} Words</span>
                     </div>

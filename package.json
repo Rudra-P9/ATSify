@@ -15,8 +15,9 @@
     "security:api": "vitest run tests/security/api-validation.test.ts tests/security/prompt-injection.test.ts",
     "security:docs": "vitest run tests/security/document-security.test.ts",
     "security:dependencies": "npm audit --audit-level=high",
+    "security:firestore": "firebase emulators:exec --only firestore \"vitest run tests/security/firestore.rules.test.ts\"",
     "security:build": "vite build",
-    "security:all": "vitest run tests/security/"
+    "security:all": "vitest run tests/security/ --exclude tests/security/firestore.rules.test.ts"
   },
   "dependencies": {
     "@google/genai": "^1.51.0",

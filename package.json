@@ -10,7 +10,13 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "security:secrets": "vitest run tests/security/secrets.test.ts",
+    "security:api": "vitest run tests/security/api-validation.test.ts tests/security/prompt-injection.test.ts",
+    "security:docs": "vitest run tests/security/document-security.test.ts",
+    "security:dependencies": "npm audit --audit-level=high",
+    "security:build": "vite build",
+    "security:all": "vitest run tests/security/"
   },
   "dependencies": {
     "@google/genai": "^1.51.0",

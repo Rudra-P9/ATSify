@@ -1,0 +1,53 @@
+name: Security Checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, security/hardening]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run lint
+
+      - name: Run security regression tests
+        run: npm run security:all
+
+      - name: Canary build secret leak check
+        env:
+          GEMINI_API_KEY: CANARY_SECRET_DO_NOT_LEAK_CI
+        run: |
+          npm run build
+          if grep -rn "CANARY_SECRET_DO_NOT_LEAK_CI" dist/; then
+            echo "ERROR: Private GEMINI_API_KEY leaked into dist/"
+            exit 1
+          fi
+
+      - name: Dependency vulnerability check
+        run: npm audit --audit-level=high || true

@@ -31,7 +31,11 @@ function getAdminApp(): App | null {
   }
 
   // Fallback to Application Default Credentials (e.g., GCP / Firebase Emulator)
-  if (process.env.GOOGLE_APPLICATION_CREDENTIALS || process.env.FIREBASE_AUTH_EMULATOR_HOST) {
+  if (
+    process.env.GOOGLE_APPLICATION_CREDENTIALS ||
+    process.env.FIREBASE_AUTH_EMULATOR_HOST ||
+    process.env.FIRESTORE_EMULATOR_HOST
+  ) {
     adminApp = initializeApp({ projectId: EXPECTED_PROJECT_ID });
     return adminApp;
   }

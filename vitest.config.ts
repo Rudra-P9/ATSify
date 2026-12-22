@@ -7,6 +7,7 @@ export default defineConfig({
       '**/dist/**',
       'tests/e2e/**',
       'tests/security/firestore.rules.test.ts',
+      'tests/security/rate-limit.emulator.test.ts',
     ],
   },
 });

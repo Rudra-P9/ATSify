@@ -76,3 +76,27 @@ describe('Financial protection integration tests (real Firestore Emulator)', () 
     if (!r.ok) expect(r.status).toBe(503);
   });
 });
+
+  it('enforces global monthly budget across multiple users', async () => {
+    const monthlyConfig: QuotaConfig = {
+      ...TEST_CONFIG,
+      maxPerMinute: 10,
+      maxPerDay: 10,
+      dailyBudgetUsd: 1.0,
+      monthlyBudgetUsd: 0.02,
+      estimatedCostPerRequestUsd: 0.01,
+    };
+
+    const r1 = await reserveAiQuota('u1', monthlyConfig);
+    expect(r1.ok).toBe(true);
+    if (r1.ok) await r1.release();
+
+    const r2 = await reserveAiQuota('u2', monthlyConfig);
+    expect(r2.ok).toBe(true);
+    if (r2.ok) await r2.release();
+
+    // 3rd request exceeds $0.02 monthly budget
+    const r3 = await reserveAiQuota('u1', monthlyConfig);
+    expect(r3.ok).toBe(false);
+    if (!r3.ok) expect(r3.status).toBe(503);
+  });

@@ -75,7 +75,6 @@ describe('Financial protection integration tests (real Firestore Emulator)', () 
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.status).toBe(503);
   });
-});
 
   it('enforces global monthly budget across multiple users', async () => {
     const monthlyConfig: QuotaConfig = {
@@ -100,3 +99,4 @@ describe('Financial protection integration tests (real Firestore Emulator)', () 
     expect(r3.ok).toBe(false);
     if (!r3.ok) expect(r3.status).toBe(503);
   });
+});

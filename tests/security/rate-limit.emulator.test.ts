@@ -39,7 +39,7 @@ describe('Financial protection integration tests (real Firestore Emulator)', () 
 
     const r3 = await reserveAiQuota('u1', TEST_CONFIG);
     expect(r3.ok).toBe(false);
-    if (!r3.ok) expect(r3.status).toBe(429);
+    if (r3.ok === false) expect((r3 as { status: number }).status).toBe(429);
   });
 
   it('blocks concurrent requests from the same user', async () => {
@@ -48,7 +48,7 @@ describe('Financial protection integration tests (real Firestore Emulator)', () 
 
     const r2 = await reserveAiQuota('u1', TEST_CONFIG);
     expect(r2.ok).toBe(false);
-    if (!r2.ok) expect(r2.status).toBe(429);
+    if (r2.ok === false) expect((r2 as { status: number }).status).toBe(429);
 
     if (r1.ok) await r1.release();
   });
@@ -69,14 +69,14 @@ describe('Financial protection integration tests (real Firestore Emulator)', () 
     // 4th request exceeds $0.03 daily budget
     const u2b = await reserveAiQuota('u2', TEST_CONFIG);
     expect(u2b.ok).toBe(false);
-    if (!u2b.ok) expect(u2b.status).toBe(503);
+    if (u2b.ok === false) expect((u2b as { status: number }).status).toBe(503);
   });
 
   it('enforces AI_EMERGENCY_DISABLE=true immediately', async () => {
     process.env.AI_EMERGENCY_DISABLE = 'true';
     const r = await reserveAiQuota('u1', TEST_CONFIG);
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.status).toBe(503);
+    if (r.ok === false) expect((r as { status: number }).status).toBe(503);
   });
 
   it('enforces global monthly budget across multiple users', async () => {
@@ -100,6 +100,6 @@ describe('Financial protection integration tests (real Firestore Emulator)', () 
     // 3rd request exceeds $0.02 monthly budget
     const r3 = await reserveAiQuota('u1', monthlyConfig);
     expect(r3.ok).toBe(false);
-    if (!r3.ok) expect(r3.status).toBe(503);
+    if (r3.ok === false) expect((r3 as { status: number }).status).toBe(503);
   });
 });

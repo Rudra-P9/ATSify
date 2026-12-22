@@ -11,6 +11,7 @@ import {
   query,
   where,
   orderBy,
+  limit,
   getDocs,
   addDoc,
   deleteDoc,
@@ -86,6 +87,7 @@ export default function App() {
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [debugMode, setDebugMode] = useState(false);
   const profileDropdownRef = useRef<HTMLDivElement>(null);
+  const authGenerationRef = useRef(0);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -114,24 +116,36 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
+    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+      authGenerationRef.current += 1;
+      const currentGen = authGenerationRef.current;
+
+      // Immediately clear previous account state on sign-out or account switch
+      setHistory([]);
+      setViewingScan(null);
+      setShowProfileDropdown(false);
+      setUser(nextUser);
       setLoading(false);
-      if (user) {
-        fetchHistory(user.uid);
+
+      if (nextUser) {
+        fetchHistory(nextUser.uid, currentGen);
       }
     });
     return unsubscribe;
   }, []);
 
-  const fetchHistory = async (uid: string) => {
+  const fetchHistory = async (uid: string, generation: number = authGenerationRef.current) => {
     try {
       const q = query(
         collection(db, 'scans'),
         where('userId', '==', uid),
-        orderBy('createdAt', 'desc')
+        orderBy('createdAt', 'desc'),
+        limit(50)
       );
       const querySnapshot = await getDocs(q);
+      if (authGenerationRef.current !== generation) {
+        return;
+      }
       const docs = querySnapshot.docs.map(doc => {
         const data = doc.data();
         return {
@@ -140,9 +154,13 @@ export default function App() {
           createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toMillis() : data.createdAt
         };
       }) as SavedScan[];
-      setHistory(docs);
+      if (authGenerationRef.current === generation) {
+        setHistory(docs);
+      }
     } catch (error) {
-      console.error("Error fetching history:", error);
+      if (authGenerationRef.current === generation) {
+        console.error("Error fetching history:", error);
+      }
     }
   };
 

@@ -1,5 +1,11 @@
 import * as pdfjsLib from 'pdfjs-dist';
 import type { TextItem } from 'pdfjs-dist/types/src/display/api';
+import {
+  assertValidFileSize,
+  assertMagicBytes,
+  withParserTimeout,
+  MAX_PDF_PAGES,
+} from './security';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -26,9 +32,14 @@ interface PDFParseResult {
 
 // extracts text from a PDF with layout-aware line reconstruction
 export async function parsePDF(file: File): Promise<PDFParseResult> {
+  assertValidFileSize(file);
   const buffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
-  const pageCount = pdf.numPages;
+  assertMagicBytes(buffer, [0x25, 0x50, 0x44, 0x46, 0x2d], 'PDF');
+
+  return withParserTimeout(
+    (async () => {
+      const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+      const pageCount = Math.min(pdf.numPages, MAX_PDF_PAGES);
 
   const allLines: PDFTextLine[] = [];
   let hasImages = false;
@@ -89,14 +100,17 @@ export async function parsePDF(file: File): Promise<PDFParseResult> {
   const reconstructedLines = reconstructLines(allLines);
   const text = reconstructedLines.join('\n');
 
-  return {
-    text,
-    lines: reconstructedLines,
-    pageCount,
-    hasMultipleColumns,
-    hasTables,
-    hasImages
-  };
+      return {
+        text: text.slice(0, 50_000),
+        lines: reconstructedLines,
+        pageCount,
+        hasMultipleColumns,
+        hasTables,
+        hasImages,
+      };
+    })(),
+    'PDF'
+  );
 }
 
 // groups text items into lines by y-position (3px threshold), sorted top-to-bottom

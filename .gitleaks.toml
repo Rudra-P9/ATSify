@@ -1,0 +1,7 @@
+title = "ATSify Gitleaks Configuration"
+
+[allowlist]
+description = "Allowlist public Firebase client configuration"
+paths = [
+  '''firebase-applet-config\.json$''',
+]

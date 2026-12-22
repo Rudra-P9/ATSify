@@ -1,0 +1,77 @@
+name: Security Checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, security/hardening]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run lint
+
+      - name: Run unit & scorer tests
+        run: npm test
+
+      - name: Run security regression tests
+        run: npm run security:all
+
+      - name: Run Firestore Emulator rules tests
+        run: npm run security:firestore
+
+      - name: Canary build secret leak check
+        env:
+          GEMINI_API_KEY: CANARY_SECRET_DO_NOT_LEAK_CI
+        run: |
+          npm run build
+          if grep -rn "CANARY_SECRET_DO_NOT_LEAK_CI" dist/; then
+            echo "ERROR: Private GEMINI_API_KEY leaked into dist/"
+            exit 1
+          fi
+
+      - name: Run Playwright E2E & Accessibility checks
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+
+      - name: Production dependency vulnerability check
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Semgrep static analysis
+        run: |
+          python3 -m pip install --quiet semgrep
+          semgrep --config p/typescript --config p/react --config p/owasp-top-ten --error api/ src/ .github/workflows/
+
+      - name: OSV-Scanner lockfile check
+        uses: google/osv-scanner-action/osv-scanner-action@764c91816374ff2d8fc2095dab36eecd42d61638 # v1.9.2
+        with:
+          scan-args: |-
+            --lockfile=package-lock.json

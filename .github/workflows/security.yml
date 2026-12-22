@@ -60,7 +60,18 @@ jobs:
       - name: Run Playwright E2E & Accessibility checks
         run: |
           npx playwright install --with-deps chromium
-          npx playwright test tests/e2e/security-headers.spec.ts
+          npx playwright test
 
-      - name: Dependency vulnerability check
-        run: npm audit --audit-level=high || true
+      - name: Production dependency vulnerability check
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Semgrep static analysis
+        run: |
+          python3 -m pip install --quiet semgrep
+          semgrep --config p/typescript --config p/react --config p/owasp-top-ten --error api/ src/ .github/workflows/
+
+      - name: OSV-Scanner lockfile check
+        uses: google/osv-scanner-action/osv-scanner-action@v1.9.2
+        with:
+          scan-args: |-
+            --lockfile=package-lock.json

@@ -108,9 +108,9 @@ export default function Footer({ onTabChange }: { onTabChange?: (tab: string) =>
               {section.links.map((link, lIdx) => (
                 <li key={lIdx}>
                   {link.status ? (
-                    <div className="flex items-center gap-2 text-white/10 text-sm font-medium cursor-not-allowed group relative">
-                      <span className="line-through decoration-white/20">{link.label}</span>
-                      <span className="text-[8px] bg-white/5 px-1.5 py-0.5 rounded border border-white/10 text-[#6366f1] font-black uppercase tracking-widest">{link.status}</span>
+                    <div className="flex items-center gap-2 text-white/50 text-sm font-medium cursor-not-allowed group relative">
+                      <span className="line-through decoration-white/30">{link.label}</span>
+                      <span className="text-[8px] bg-white/5 px-1.5 py-0.5 rounded border border-white/10 text-indigo-400 font-black uppercase tracking-widest">{link.status}</span>
                     </div>
                   ) : (
                     <button 

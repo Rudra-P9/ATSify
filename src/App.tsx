@@ -334,7 +334,7 @@ export default function App() {
               </div>
               <button
                 onClick={() => setActiveTab('signin')}
-                className="bg-[#6366f1] hover:bg-[#6366f1]/90 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all shadow-xl shadow-[#6366f1]/20 active:scale-95"
+                className="bg-[#4f46e5] hover:bg-[#4338ca] text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all shadow-xl shadow-[#4f46e5]/20 active:scale-95"
               >
                 Get Started
               </button>
@@ -1240,7 +1240,7 @@ function ResultsSection({ scan, user, onBack }: { scan: SavedScan, user: User | 
             onClick={handleExportPDF}
             disabled={isExporting}
             className={cn(
-              "flex items-center gap-2 px-8 py-4 bg-[#6366f1] hover:bg-[#6366f1]/90 rounded-2xl text-xs font-black uppercase tracking-widest text-white shadow-2xl shadow-[#6366f1]/20 transition-all active:scale-95 disabled:opacity-50",
+              "flex items-center gap-2 px-8 py-4 bg-[#4f46e5] hover:bg-[#4338ca] rounded-2xl text-xs font-black uppercase tracking-widest text-white shadow-2xl shadow-[#4f46e5]/20 transition-all active:scale-95 disabled:opacity-50",
               isExporting && "animate-pulse"
             )}
           >

@@ -133,7 +133,7 @@ export default function Footer({ onTabChange }: { onTabChange?: (tab: string) =>
 
       {/* Bottom Bar */}
       <div className="max-w-[1800px] mx-auto pt-10 border-t border-white/[0.03] flex flex-col lg:flex-row justify-between items-center gap-8">
-        <div className="text-white/40 text-[10px] font-black uppercase tracking-widest text-center lg:text-left">
+        <div className="text-white/60 text-[10px] font-black uppercase tracking-widest text-center lg:text-left">
           Copyright © 2026 ATSify &bull; All Rights Reserved
         </div>
         
@@ -150,9 +150,9 @@ export default function Footer({ onTabChange }: { onTabChange?: (tab: string) =>
             <Github className="w-3 h-3" /> Report a Bug
           </a>
           <div className="flex items-center gap-4">
-            <a href="#" className="text-white/40 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest">Privacy</a>
-            <a href="#" className="text-white/40 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest">Terms</a>
-            <a href="#" className="text-white/40 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest">Cookies</a>
+            <a href="#" className="text-white/60 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest">Privacy</a>
+            <a href="#" className="text-white/60 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest">Terms</a>
+            <a href="#" className="text-white/60 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest">Cookies</a>
           </div>
         </div>
       </div>

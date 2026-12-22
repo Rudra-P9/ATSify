@@ -4,15 +4,21 @@ export interface QuotaConfig {
   maxPerMinute: number;
   maxPerDay: number;
   maxConcurrent: number;
+  globalMaxPerDay: number;
+  globalMaxConcurrent: number;
+  freeTierOnly: boolean;
   dailyBudgetUsd: number;
   monthlyBudgetUsd: number;
   estimatedCostPerRequestUsd: number;
 }
 
 export const DEFAULT_QUOTA_CONFIG: QuotaConfig = {
-  maxPerMinute: Number(process.env.AI_MAX_REQ_PER_MIN || 3),
-  maxPerDay: Number(process.env.AI_MAX_REQ_PER_DAY || 20),
+  maxPerMinute: Number(process.env.AI_MAX_REQ_PER_MIN || 2),
+  maxPerDay: Number(process.env.AI_MAX_REQ_PER_DAY || 5),
   maxConcurrent: Number(process.env.AI_MAX_CONCURRENT_PER_USER || 1),
+  globalMaxPerDay: Number(process.env.AI_GLOBAL_MAX_REQ_PER_DAY || 50),
+  globalMaxConcurrent: Number(process.env.AI_GLOBAL_MAX_CONCURRENT || 3),
+  freeTierOnly: process.env.AI_FREE_TIER_ONLY !== 'false',
   dailyBudgetUsd: Number(process.env.AI_DAILY_BUDGET_USD || 5),
   monthlyBudgetUsd: Number(process.env.AI_MONTHLY_BUDGET_USD || 25),
   estimatedCostPerRequestUsd: Number(process.env.AI_EST_COST_PER_REQ_USD || 0.01),

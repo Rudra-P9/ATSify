@@ -1,11 +1,9 @@
 export * from './types';
-export * from './pdf';
 export * from './docx';
 export * from './sectionDetector';
 export * from './contactExtractor';
 export * from './dateExtractor';
 
-import { parsePDF } from './pdf';
 import { parseDOCX } from './docx';
 import { detectSections } from './sectionDetector';
 import { extractContactInfo } from './contactExtractor';
@@ -378,6 +376,7 @@ export async function parseDocument(file: File): Promise<ParsedResume> {
   let metadataExtras: any = {};
 
   if (extension === 'pdf') {
+    const { parsePDF } = await import('./pdf');
     const result = await parsePDF(file);
     text = result.text;
     metadataExtras = {

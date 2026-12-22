@@ -243,9 +243,10 @@ export default async function handler(req: any, res: any) {
   }
 
   const authResult = await verifyFirebaseRequest(req.headers?.authorization);
-  if (!authResult.ok) {
-    logEvent(requestId, authResult.status, Date.now() - startTime, "auth_rejected");
-    return res.status(authResult.status).json({ error: authResult.error });
+  if (authResult.ok === false) {
+    const errAuth = authResult as { ok: false; status: number; error: string };
+    logEvent(requestId, errAuth.status, Date.now() - startTime, "auth_rejected");
+    return res.status(errAuth.status).json({ error: errAuth.error });
   }
 
   let rawBody: unknown;
@@ -276,9 +277,10 @@ export default async function handler(req: any, res: any) {
   }
 
   const quota = await reserveAiQuota(authResult.uid);
-  if (!quota.ok) {
-    logEvent(requestId, quota.status, Date.now() - startTime, "quota_denied", authResult.uid);
-    return res.status(quota.status).json({ error: quota.error, engineUsed: "deterministic-fallback" });
+  if (quota.ok === false) {
+    const errQuota = quota as { ok: false; status: number; error: string };
+    logEvent(requestId, errQuota.status, Date.now() - startTime, "quota_denied", authResult.uid);
+    return res.status(errQuota.status).json({ error: errQuota.error, engineUsed: "deterministic-fallback" });
   }
 
   try {

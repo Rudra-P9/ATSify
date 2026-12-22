@@ -1,15 +1,8 @@
-import { GoogleGenAI, Type } from "@google/genai";
 import { scoreResume } from "./scorer/engine";
 import { extractMetadata } from "./gemini/metadata";
 import { ParsedDocument } from "./parser/types";
-import { buildFullScoringPrompt } from "./gemini/prompts";
+import { auth } from "./firebase";
 import type { ScoringInput, ScoreResult, ScoreBreakdown } from "./scorer/types";
-
-// Initialize Gemini client according to AI Studio platform rules
-// Note: GEMINI_API_KEY is injected at runtime in this environment
-const ai = new GoogleGenAI({ 
-  apiKey: (typeof process !== 'undefined' ? process.env?.GEMINI_API_KEY : null) || '' 
-});
 
 export interface ResumeMetadata {
   wordCount: number;
@@ -52,91 +45,7 @@ export interface AnalysisResponse {
   metadata: ResumeMetadata;
 }
 
-const ATS_SCHEMA = {
-  type: Type.OBJECT,
-  properties: {
-    results: {
-      type: Type.ARRAY,
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          system: { type: Type.STRING },
-          vendor: { type: Type.STRING },
-          overallScore: { type: Type.NUMBER },
-          passesFilter: { type: Type.BOOLEAN },
-          breakdown: {
-            type: Type.OBJECT,
-            properties: {
-              formatting: { 
-                type: Type.OBJECT, 
-                properties: { 
-                  score: { type: Type.NUMBER }, 
-                  issues: { type: Type.ARRAY, items: { type: Type.STRING } }, 
-                  details: { type: Type.ARRAY, items: { type: Type.STRING } } 
-                }, 
-                required: ["score", "issues", "details"] 
-              },
-              keywordMatch: { 
-                type: Type.OBJECT, 
-                properties: { 
-                  score: { type: Type.NUMBER }, 
-                  matched: { type: Type.ARRAY, items: { type: Type.STRING } }, 
-                  missing: { type: Type.ARRAY, items: { type: Type.STRING } }, 
-                  synonymMatched: { type: Type.ARRAY, items: { type: Type.STRING } } 
-                }, 
-                required: ["score", "matched", "missing", "synonymMatched"] 
-              },
-              sections: { 
-                type: Type.OBJECT, 
-                properties: { 
-                  score: { type: Type.NUMBER }, 
-                  present: { type: Type.ARRAY, items: { type: Type.STRING } }, 
-                  missing: { type: Type.ARRAY, items: { type: Type.STRING } } 
-                }, 
-                required: ["score", "present", "missing"] 
-              },
-              experience: { 
-                type: Type.OBJECT, 
-                properties: { 
-                  score: { type: Type.NUMBER }, 
-                  highlights: { type: Type.ARRAY, items: { type: Type.STRING } }, 
-                  quantifiedBullets: { type: Type.NUMBER }, 
-                  totalBullets: { type: Type.NUMBER }, 
-                  actionVerbCount: { type: Type.NUMBER } 
-                }, 
-                required: ["score", "quantifiedBullets", "totalBullets", "actionVerbCount", "highlights"] 
-              },
-              education: { 
-                type: Type.OBJECT, 
-                properties: { 
-                  score: { type: Type.NUMBER }, 
-                  notes: { type: Type.ARRAY, items: { type: Type.STRING } } 
-                }, 
-                required: ["score", "notes"] 
-              }
-            },
-            required: ["formatting", "keywordMatch", "sections", "experience", "education"]
-          },
-          suggestions: {
-            type: Type.ARRAY,
-            items: {
-              type: Type.OBJECT,
-              properties: {
-                summary: { type: Type.STRING },
-                details: { type: Type.ARRAY, items: { type: Type.STRING } },
-                impact: { type: Type.STRING },
-                platforms: { type: Type.ARRAY, items: { type: Type.STRING } }
-              },
-              required: ["summary", "details", "impact", "platforms"]
-            }
-          }
-        },
-        required: ["system", "vendor", "overallScore", "passesFilter", "breakdown", "suggestions"]
-      }
-    }
-  },
-  required: ["results"]
-};
+
 
 // ---------------------------------------------------------------------------
 // Adapter: converts scorer ScoreResult[] → ATSResult[] (UI-expected format)
@@ -274,47 +183,40 @@ export async function analyzeResume(doc: ParsedDocument, jobDescription?: string
     }
   };
 
-  // 2. Detection Logging
-  const hasApiKey = !!((typeof process !== 'undefined' ? process.env?.GEMINI_API_KEY : null));
-  console.log("[ATSify-Trace] Gemini Analysis starting. API Key detected:", hasApiKey);
-
-  // Attempt client-side Gemini analysis (platform requirement)
-  if (hasApiKey) {
+  // Attempt backend Gemini analysis only when authenticated
+  const currentUser = auth.currentUser;
+  if (currentUser) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 35000);
     try {
-      console.log("[ATSify-Trace] Requesting Gemini analysis directly from AI Studio context...");
-      
-      const prompt = buildFullScoringPrompt(doc.rawText, jobDescription);
-      
-      const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        config: {
-          responseMimeType: "application/json",
-          responseSchema: ATS_SCHEMA as any,
-          temperature: 0.1
-        }
+      const idToken = await currentUser.getIdToken();
+      const response = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({
+          resumeText: doc.rawText.slice(0, 50000),
+          jobDescription: jobDescription ? jobDescription.slice(0, 30000) : undefined,
+        }),
+        signal: controller.signal,
       });
 
-      const text = response.text;
-      if (!text) throw new Error("Gemini returned empty response");
-
-      console.log("[ATSify-Trace] Gemini Analysis Received. Extracting JSON...");
-      const data = extractJSON(text);
-
-      // 1. Defensive handling: confirm data.results exists and is an array
-      if (!data || !data.results || !Array.isArray(data.results)) {
-        console.warn("[ATSify-Trace] Gemini response invalid, falling back to deterministic engine.");
-      } else {
-        return {
-          results: (data.results as ATSResult[]).map(r => ({ ...r, engineUsed: 'gemini' })),
-          metadata
-        };
+      if (response.ok) {
+        const data = await response.json();
+        if (data && Array.isArray(data.results)) {
+          return {
+            results: (data.results as ATSResult[]).map(r => ({ ...r, engineUsed: 'gemini' })),
+            metadata
+          };
+        }
       }
-    } catch (err: any) {
-      console.warn("[ATSify-Trace] Client-side Gemini failed, using deterministic fallback:", err?.message || err);
+    } catch {
+      // Network/timeout/auth errors safely fall back to deterministic engine
+    } finally {
+      clearTimeout(timeoutId);
     }
-  } else {
-    console.warn("[ATSify-Trace] No Gemini API Key in environment. Using deterministic engine.");
   }
 
   // Fallback: deterministic scorer pipeline with platform profiles
